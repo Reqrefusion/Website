@@ -15,6 +15,9 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 
 {{- $image := .image -}}
 {{- $src := $image.RelPermalink -}}
+{{- /* iw3 maps are stored under assets/depth/ using the original image's public path. */ -}}
+{{- $depth_path := path.Join "depth" (strings.TrimPrefix (relURL "") $src) -}}
+{{- $depth_map := resources.Get (printf "%s.png" $depth_path) -}}
 {{- $desc := .desc | default (i18n "missing_description" | default "Missing description") -}}
 {{- $attributes := .attributes | default dict -}}
 {{- $name := .name | default (path.BaseName $image.Name) -}}
@@ -36,6 +39,12 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
     class="svg {{ $name }}"
     aria-hidden="true"
     focusable="false"
+    {{- with $depth_map -}}
+      {{- with resources.Get (printf "%s.webp" $depth_path) }}
+        data-depth-map="{{ $depth_map.RelPermalink }}"
+        data-depth-texture="{{ .RelPermalink }}"
+      {{- end -}}
+    {{- end -}}
 
     {{- range $attr, $value := $attributes -}}
       {{- with $value -}}
@@ -75,6 +84,15 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
 <img
   class="img {{ $name }}"
   src="{{ $src }}"
+  {{- with $depth_map }}
+    data-depth-map="{{ .RelPermalink }}"
+    {{- $far := resources.Get (printf "%s.far.webp" $depth_path) -}}
+    {{- $near := resources.Get (printf "%s.near.webp" $depth_path) -}}
+    {{- if and $far $near }}
+      data-depth-far="{{ $far.RelPermalink }}"
+      data-depth-near="{{ $near.RelPermalink }}"
+    {{- end -}}
+  {{- end -}}
   alt="{{ $desc }}"
   loading="{{ $loading }}"
   fetchpriority="{{ $priority }}"

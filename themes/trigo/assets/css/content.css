@@ -271,6 +271,39 @@ sup:target {
   min-height: calc(var(--width) * 0.25);
 }
 
+.image-depth-overlay {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.image-depth-plane,
+.image-depth-layer {
+  position: absolute;
+  display: block;
+  inset: 0;
+  pointer-events: none;
+}
+
+.image-depth-layer {
+  background-repeat: no-repeat;
+}
+
+.image-depth-plane-clipped {
+  overflow: hidden;
+}
+
+.image-depth-active {
+  opacity: 0;
+}
+
+/* Preserve the original colors and scale while a depth-enabled image is hovered. */
+:is(.kind-home, .type-features)
+  :is(.image > button:not(.enlarged), a.card):hover:has([data-depth-map]:hover) {
+  filter: none;
+  transform: none;
+}
+
 .content .image button {
   position: relative;
 }

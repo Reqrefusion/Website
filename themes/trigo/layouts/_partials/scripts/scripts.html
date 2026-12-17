@@ -83,6 +83,10 @@ SPDX-FileNotice: Part of the Trigo theme for Hugo.
   )
 -}}
 
+{{- if or .IsHome (and .IsSection (eq .Path "/features")) -}}
+  {{- partialCached "scripts/load_script.html" "image_depth" "image_depth" -}}
+{{- end -}}
+
 {{- range $scripts -}}
   {{- if index site.Params (printf "enable_js_%s" .name) -}}
     {{- if and
